@@ -1,180 +1,482 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Workspace Dashboard</title>
+    <title>Premium Responsive Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></link>
+    
     <style>
-        /* Modern Dark Theme Design */
-        :root {
-            --bg-main: #0b0f19;
-            --bg-card: #131a2c;
-            --text-primary: #f3f4f6;
-            --text-secondary: #9ca3af;
-            --accent-blue: #3b82f6;
-            --accent-glow: #2563eb;
-            --border-color: rgba(255, 255, 255, 0.05);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-primary);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .dashboard-container {
-            width: 100%;
-            max-width: 900px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        header {
-            margin-bottom: 25px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 15px;
-        }
-
-        header h1 {
-            font-size: 24px;
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-
-        header p {
-            color: var(--text-secondary);
-            font-size: 14px;
-        }
-
-        .status-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .status-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--border-color);
-            padding: 20px;
-            border-radius: 12px;
-            text-align: center;
-            transition: transform 0.2s ease;
-        }
-
-        .status-card:hover {
-            transform: translateY(-2px);
-            border-color: rgba(59, 130, 246, 0.3);
-        }
-
-        .status-card h3 {
-            font-size: 14px;
-            color: var(--text-secondary);
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .status-card .value {
-            font-size: 28px;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .status-card .value.active {
-            color: #10b981;
-        }
-
-        /* The Action Button Styles */
-        .interactive-section {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.01);
-            padding: 25px;
-            border-radius: 12px;
-            border: 1px dashed var(--border-color);
-        }
-
-        .interactive-section p {
-            color: var(--text-secondary);
-            margin-bottom: 15px;
-            font-size: 14px;
-        }
-
-        .btn {
-            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-glow) 100%);
-            color: white;
-            border: none;
-            padding: 14px 28px;
-            font-size: 15px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            width: auto;
-            min-width: 180px;
-            border-radius: 12px;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
-        }
-
-        .btn:hover {
-            opacity: 0.9;
-            transform: scale(1.02);
-            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
-        }
-
-        .btn:active {
-            transform: scale(0.98);
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(#3b82f6, #8b5cf6); border-radius: 4px; }
+        
+        /* Continuous Carousel Slider Animation Track Class */
+        .slide-transition {
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
         }
     </style>
 </head>
-<body>
+<body class="bg-gray-950 text-gray-100 font-sans overflow-x-hidden">
 
-    <div class="dashboard-container">
-        <header>
-            <h1>Deployment Terminal Workspace</h1>
-            <p>GitHub Pages Production Environment Live Stream</p>
-        </header>
+    <nav class="fixed top-0 w-full bg-gray-950/90 backdrop-blur-md border-b border-gray-800 z-50 px-6 py-4 flex justify-between items-center">
+        <div class="text-xl font-black tracking-wider bg-gradient-to-r from-white to-blue-500 bg-clip-text text-transparent">
+            <i class="fa-solid fa-code text-blue-500 mr-2"></i>DEV.PORTFOLIO
+        </div>
+        <ul class="hidden md:flex space-x-8 text-sm font-medium text-gray-400">
+            <li><a href="#about" class="hover:text-blue-500 transition-all duration-200">About</a></li>
+            <li><a href="#experience" class="hover:text-blue-500 transition-all duration-200">Experience</a></li>
+            <li><a href="#services" class="hover:text-blue-500 transition-all duration-200">Services</a></li>
+            <li><a href="#work" class="hover:text-blue-500 transition-all duration-200">Projects</a></li>
+            <li><a href="#skills" class="hover:text-blue-500 transition-all duration-200">Skills</a></li>
+            <li><a href="#contact" class="hover:text-blue-500 transition-all duration-200">Contact</a></li>
+        </ul>
+    </nav>
 
-        <div class="status-grid">
-            <div class="status-card">
-                <h3>Host Service</h3>
-                <div class="value">GitHub</div>
+    <div class="slider-wrapper relative w-full h-[55vh] mt-[69px] overflow-hidden bg-black">
+        <div id="slideTrack" class="flex w-[500%] h-full slide-transition">
+            
+            <div class="w-full h-full relative bg-cover bg-center" style="background-image: linear-gradient(rgba(3,7,18,0.4), rgba(3,7,18,0.85)), url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920');">
+                <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-6">
+                    <span class="text-xs font-bold text-blue-400 tracking-widest uppercase mb-2 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">Module 01</span>
+                    <h2 class="text-2xl md:text-4xl font-black mb-3 text-white max-w-3xl">Architecting High-Performance Client Layouts</h2>
+                    <p class="text-gray-400 max-w-xl text-xs md:text-sm mb-6">Building highly semantic modular components optimized natively using responsive Tailwind configuration arrays.</p>
+                    <a href="#work" class="bg-blue-600 hover:bg-blue-500 text-white text-xs md:text-sm px-6 py-3 rounded-xl font-bold shadow-lg shadow-blue-500/20 transform hover:-translate-y-0.5 transition duration-200">View Active Systems <i class="fa-solid fa-arrow-right ml-2"></i></a>
+                </div>
             </div>
-            <div class="status-card">
-                <h3>Bandwidth</h3>
-                <div class="value">Unlimited</div>
+
+            <div class="w-full h-full relative bg-cover bg-center" style="background-image: linear-gradient(rgba(3,7,18,0.4), rgba(3,7,18,0.85)), url('https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=1920');">
+                <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-6">
+                    <span class="text-xs font-bold text-purple-400 tracking-widest uppercase mb-2 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">Module 02</span>
+                    <h2 class="text-2xl md:text-4xl font-black mb-3 text-purple-400 max-w-3xl">Asynchronous Cloud Data Mapping</h2>
+                    <p class="text-gray-400 max-w-xl text-xs md:text-sm mb-6">Structuring transactional schemas and real-time backend updates with clean, secure server endpoints.</p>
+                    <a href="#services" class="bg-purple-600 hover:bg-purple-500 text-white text-xs md:text-sm px-6 py-3 rounded-xl font-bold shadow-lg shadow-purple-500/20 transform hover:-translate-y-0.5 transition duration-200">Inspect Service Stack <i class="fa-solid fa-server ml-2"></i></a>
+                </div>
             </div>
-            <div class="status-card">
-                <h3>System Status</h3>
-                <div class="value active">Online</div>
+
+            <div class="w-full h-full relative bg-cover bg-center" style="background-image: linear-gradient(rgba(3,7,18,0.4), rgba(3,7,18,0.85)), url('https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?q=80&w=1920');">
+                <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-6">
+                    <span class="text-xs font-bold text-emerald-400 tracking-widest uppercase mb-2 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">Module 03</span>
+                    <h2 class="text-2xl md:text-4xl font-black mb-3 text-emerald-400 max-w-3xl">Fluid Mobile Device Optimization</h2>
+                    <p class="text-gray-400 max-w-xl text-xs md:text-sm mb-6">Every viewport layout is manually tested to guarantee seamless proportional scale, matching strict application ergonomics.</p>
+                    <a href="#skills" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs md:text-sm px-6 py-3 rounded-xl font-bold shadow-lg shadow-emerald-500/20 transform hover:-translate-y-0.5 transition duration-200">Verify Benchmarks <i class="fa-solid fa-chart-simple ml-2"></i></a>
+                </div>
             </div>
+
+            <div class="w-full h-full relative bg-cover bg-center" style="background-image: linear-gradient(rgba(3,7,18,0.4), rgba(3,7,18,0.85)), url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=1920');">
+                <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-6">
+                    <span class="text-xs font-bold text-amber-400 tracking-widest uppercase mb-2 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">Module 04</span>
+                    <h2 class="text-2xl md:text-4xl font-black mb-3 text-amber-500 max-w-3xl">Integrated Gateway Payment Modules</h2>
+                    <p class="text-gray-400 max-w-xl text-xs md:text-sm mb-6">Embedding transaction monitoring flows and processing callbacks completely within custom client dashboards.</p>
+                    <a href="#contact" class="bg-amber-600 hover:bg-amber-500 text-white text-xs md:text-sm px-6 py-3 rounded-xl font-bold shadow-lg shadow-amber-500/20 transform hover:-translate-y-0.5 transition duration-200">Secure Consultation <i class="fa-solid fa-wallet ml-2"></i></a>
+                </div>
+            </div>
+
+            <div class="w-full h-full relative bg-cover bg-center" style="background-image: linear-gradient(rgba(3,7,18,0.4), rgba(3,7,18,0.85)), url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920');">
+                <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-6">
+                    <span class="text-xs font-bold text-blue-400 tracking-widest uppercase mb-2 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">Module 01</span>
+                    <h2 class="text-2xl md:text-4xl font-black mb-3 text-white max-w-3xl">Architecting High-Performance Client Layouts</h2>
+                    <p class="text-gray-400 max-w-xl text-xs md:text-sm mb-6">Building highly semantic modular components optimized natively using responsive Tailwind configuration arrays.</p>
+                    <a href="#work" class="bg-blue-600 hover:bg-blue-500 text-white text-xs md:text-sm px-6 py-3 rounded-xl font-bold shadow-lg shadow-blue-500/20 transform hover:-translate-y-0.5 transition duration-200">View Active Systems <i class="fa-solid fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+
         </div>
 
-        <div class="interactive-section">
-            <p>Test your runtime configuration script engine instantly</p>
-            <button class="btn" id="actionBtn">Execute Quick Test</button>
-        </div>
+        <button id="prevBtn" class="absolute left-4 top-1/2 -translate-y-1/2 bg-gray-950/80 border border-gray-800 text-white w-12 h-12 rounded-xl flex items-center justify-center backdrop-blur-md shadow-2xl z-20 hover:bg-blue-600 hover:border-blue-500 active:scale-95 transition-all duration-200">
+            <i class="fa-solid fa-chevron-left text-sm"></i>
+        </button>
+        <button id="nextBtn" class="absolute right-4 top-1/2 -translate-y-1/2 bg-gray-950/80 border border-gray-800 text-white px-4 h-12 rounded-xl flex items-center justify-center backdrop-blur-md shadow-2xl z-20 hover:bg-blue-600 hover:border-blue-500 active:scale-95 transition-all duration-200">
+            <span class="text-xs font-bold tracking-widest mr-2 text-gray-200"></span>
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
     </div>
 
+    <div class="max-w-6xl mx-auto px-6 py-20 space-y-40">
+
+        <section id="about" class="scroll-target opacity-0 transform translate-y-12 transition-all duration-700 ease-out grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            
+            <div class="md:col-span-7 order-2 md:order-1 space-y-6">
+                <div class="inline-block px-3 py-1 text-xs font-bold tracking-widest text-blue-400 uppercase bg-blue-500/10 border border-blue-500/20 rounded-full">Systems Presentation</div>
+                <h3 class="text-3xl md:text-4xl font-black leading-tight text-white">Crafting High-Performance User Ecosystems</h3>
+                <p class="text-gray-400 leading-relaxed text-sm md:text-base">
+                    I build interface structures designed to streamline complex logic pipelines into highly aesthetic frontends. No bloated packages—just clean utility styling configured to scale fluidly.
+                </p>
+                <div class="grid grid-cols-2 gap-6 pt-2">
+                    <div class="bg-gray-900/40 p-4 border border-gray-800 rounded-xl">
+                        <h4 class="text-2xl font-black text-white">40+</h4>
+                        <p class="text-xs text-gray-500 font-mono mt-1 uppercase">Repositories</p>
+                    </div>
+                    <div class="bg-gray-900/40 p-4 border border-gray-800 rounded-xl">
+                        <h4 class="text-2xl font-black text-white">100%</h4>
+                        <p class="text-xs text-gray-500 font-mono mt-1 uppercase">Mobile Fluidity</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-5 order-1 md:order-2 flex justify-center md:justify-end">
+                <div class="relative w-64 h-64 md:w-80 md:h-80 group">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-blue-600 to-purple-600 rounded-3xl opacity-20 blur-xl group-hover:opacity-40 transition-all duration-500"></div>
+                    
+                    <div class="w-full h-full rounded-3xl p-[2px] bg-gradient-to-b from-gray-700 via-gray-800 to-gray-900 shadow-2xl shadow-blue-500/5 group-hover:from-blue-500 group-hover:to-purple-500 transition-all duration-500">
+                        <div class="w-full h-full bg-gray-950 rounded-[22px] overflow-hidden relative">
+                            <img src="ME.jpeg" alt="Developer Profile" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out">
+                            <div class="absolute inset-0 bg-gradient-to-t from-gray-950/60 via-transparent to-transparent"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="experience" class="scroll-target opacity-0 transform translate-y-12 transition-all duration-700 ease-out space-y-12">
+            <div class="text-center space-y-3">
+                <div class="inline-block px-3 py-1 text-xs font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 border border-purple-500/20 rounded-full">Chronology</div>
+                <h2 class="text-3xl md:text-4xl font-black tracking-tight">Professional Milestones</h2>
+            </div>
+            <div class="relative border-l-2 border-gray-800 max-w-3xl mx-auto pl-8 space-y-12">
+                <div class="relative">
+                    <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-blue-500 border-4 border-gray-950 shadow-[0_0_15px_rgba(59,130,246,0.6)]"></div>
+                    <span class="text-xs font-mono text-blue-400 font-bold uppercase">Current — 2026</span>
+                    <h3 class="text-xl font-bold text-white mt-1">Technical Coding Instructor & Systems Intern</h3>
+                    <p class="text-gray-500 text-xs font-medium mt-0.5">Educational Engineering & Architecture Labs</p>
+                    <p class="text-gray-400 text-sm mt-3 leading-relaxed">Directing onboarding programs, drafting technical visual slide decks, and training student developers in core interface layout engineering—focusing on advanced margin manipulation, clean nesting mechanics, and the modern CSS box model.</p>
+                </div>
+                <div class="relative">
+                    <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-purple-500 border-4 border-gray-950"></div>
+                    <span class="text-xs font-mono text-purple-400 font-bold uppercase">2025 — 2026</span>
+                    <h3 class="text-xl font-bold text-white mt-1">Independent Full-Stack Developer</h3>
+                    <p class="text-gray-500 text-xs font-medium mt-0.5">Freelance Remote Contracts</p>
+                    <p class="text-gray-400 text-sm mt-3 leading-relaxed">Engineered structural web layers using highly modular vanilla programming patterns, embedded relational storage logic paths, and processed real-time user verification rules safely.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="scroll-target opacity-0 transform translate-y-12 transition-all duration-700 ease-out space-y-12">
+            <div class="text-center space-y-3">
+                <h2 class="text-3xl md:text-4xl font-black tracking-tight">Functional Stack Layers</h2>
+                <p class="text-gray-400 max-w-xl mx-auto text-xs md:text-sm">Declarative structures styled efficiently to assure responsive fluid delivery execution models.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gray-900/40 border border-gray-800 p-8 rounded-2xl hover:border-blue-500/40 transition-all duration-300 group shadow-xl">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-6 text-blue-500 group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-layer-group text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Tailwind Integration</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Utility class declarations handling dynamic layouts natively without leaving trailing code weight behind.</p>
+                </div>
+                <div class="bg-gray-900/40 border border-gray-800 p-8 rounded-2xl hover:border-purple-500/40 transition-all duration-300 group shadow-xl">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-6 text-purple-500 group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-bolt-lightning text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Firebase Systems</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Deploying persistent document stores, secure instant routing setups, and secure operational parameters safely.</p>
+                </div>
+                <div class="bg-gray-900/40 border border-gray-800 p-8 rounded-2xl hover:border-emerald-500/40 transition-all duration-300 group shadow-xl">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6 text-emerald-500 group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-mobile-screen text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Fluid Component Formats</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Perfect viewport adaptations that hold structural balance clean on complex phone glass layouts.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="space-y-12">
+            <div class="text-center space-y-3">
+                <h2 class="text-3xl md:text-4xl font-black tracking-tight">Production Releases</h2>
+                <p class="text-gray-400 max-w-xl mx-auto text-xs md:text-sm">Verified structural assemblies deployed completely onto live serving endpoints.</p>
+            </div>
+            
+            <div class="flex justify-center gap-3 max-w-md mx-auto">
+                <button class="filter-btn active bg-blue-600 px-4 py-1.5 rounded-lg text-xs font-bold tracking-wider border border-blue-500 transition-all" data-target="all">ALL HUBS</button>
+                <button class="filter-btn bg-gray-900 px-4 py-1.5 rounded-lg text-xs font-bold tracking-wider border border-gray-800 text-gray-400 hover:text-white transition-all" data-target="fullstack">FULL-STACK</button>
+                <button class="filter-btn bg-gray-900 px-4 py-1.5 rounded-lg text-xs font-bold tracking-wider border border-gray-800 text-gray-400 hover:text-white transition-all" data-target="components">UI UTILITIES</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6">
+                <div class="project-card grid-item grid grid-cols-1 gap-6 bg-gray-900/30 border border-gray-800 p-6 rounded-3xl" data-cat="fullstack">
+                    <div class="h-64 bg-gray-950 border border-gray-800 rounded-2xl flex items-center justify-center overflow-hidden p-6 relative">
+                        <div class="kinetic-jump-box w-full h-full bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-700 rounded-xl flex flex-col justify-center items-center shadow-2xl opacity-0 transform translate-y-16 scale-90 -rotate-3 transition-all duration-700 ease-out">
+                            <i class="fa-solid fa-wallet text-4xl text-blue-500 mb-3 drop-shadow-[0_0_15px_rgba(59,130,246,0.3)]"></i>
+                            <h4 class="text-lg font-bold text-white">Fintech Gateway Hub</h4>
+                            <span class="text-[9px] font-mono bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2 py-0.5 rounded mt-2 uppercase tracking-widest">Paystack API Embedded</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3 px-2">
+                        <h3 class="text-xl font-bold">Transactional Control Hub</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Integrated along live payment channels, secure checkout modals, processing loops, and dynamic client-facing account transaction displays.</p>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="text-[10px] font-mono text-gray-400 bg-gray-900 border border-gray-800 px-2 py-1 rounded-md">Vanilla JS</span>
+                            <span class="text-[10px] font-mono text-gray-400 bg-gray-900 border border-gray-800 px-2 py-1 rounded-md">PHP Backend</span>
+                            <span class="text-[10px] font-mono text-gray-400 bg-gray-900 border border-gray-800 px-2 py-1 rounded-md">Tailwind UI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card grid-item grid grid-cols-1 gap-6 bg-gray-900/30 border border-gray-800 p-6 rounded-3xl" data-cat="components">
+                    <div class="h-64 bg-gray-950 border border-gray-800 rounded-2xl flex items-center justify-center overflow-hidden p-6 relative">
+                        <div class="kinetic-jump-box w-full h-full bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-700 rounded-xl flex flex-col justify-center items-center shadow-2xl opacity-0 transform translate-y-16 scale-90 rotate-3 transition-all duration-700 ease-out">
+                            <i class="fa-solid fa-cloud-bolt text-4xl text-purple-500 mb-3 drop-shadow-[0_0_15px_rgba(139,92,246,0.3)]"></i>
+                            <h4 class="text-lg font-bold text-white">Weather Pro Engine</h4>
+                            <span class="text-[9px] font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20 px-2 py-0.5 rounded mt-2 uppercase tracking-widest">Asynchronous Data Engine</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3 px-2">
+                        <h3 class="text-xl font-bold">Personal Climate Predictor</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Mapping raw unstructured weather API arrays and injecting elements cleanly into client markup via native string literals.</p>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="text-[10px] font-mono text-gray-400 bg-gray-900 border border-gray-800 px-2 py-1 rounded-md">JSON Streams</span>
+                            <span class="text-[10px] font-mono text-gray-400 bg-gray-900 border border-gray-800 px-2 py-1 rounded-md">DOM Insertion</span>
+                            <span class="text-[10px] font-mono text-gray-400 bg-gray-900 border border-gray-800 px-2 py-1 rounded-md">CSS Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="scroll-target opacity-0 transform translate-y-12 transition-all duration-700 ease-out space-y-12">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl font-black tracking-tight">Technical Arsenal</h2>
+                <p class="text-gray-400 text-xs md:text-sm">Engine configuration weights and production tooling proficiencies.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto items-start">
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-semibold font-mono">
+                            <span class="text-gray-300">Semantic UI / Tailwind Utility Logic</span>
+                            <span class="text-blue-500">95%</span>
+                        </div>
+                        <div class="w-full h-2 bg-gray-900 border border-gray-800 rounded-full overflow-hidden">
+                            <div class="fill-target h-full bg-gradient-to-r from-blue-500 to-indigo-500 w-0 transition-all duration-1000 ease-out" data-width="95%"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-semibold font-mono">
+                            <span class="text-gray-300">Vanilla JavaScript DOM State Loops</span>
+                            <span class="text-purple-500">88%</span>
+                        </div>
+                        <div class="w-full h-2 bg-gray-900 border border-gray-800 rounded-full overflow-hidden">
+                            <div class="fill-target h-full bg-gradient-to-r from-purple-500 to-pink-500 w-0 transition-all duration-1000 ease-out" data-width="88%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="border border-gray-800 bg-gray-900/20 p-4 rounded-xl flex items-center gap-3">
+                        <i class="fa-brands fa-php text-blue-400 text-lg"></i>
+                        <div>
+                            <p class="text-xs font-bold text-white">PHP Core</p>
+                            <p class="text-[10px] text-gray-500 font-mono">Routing Logic</p>
+                        </div>
+                    </div>
+                    <div class="border border-gray-800 bg-gray-900/20 p-4 rounded-xl flex items-center gap-3">
+                        <i class="fa-solid fa-fire text-amber-500 text-lg"></i>
+                        <div>
+                            <p class="text-xs font-bold text-white">Firebase</p>
+                            <p class="text-[10px] text-gray-500 font-mono">Cloud Store</p>
+                        </div>
+                    </div>
+                    <div class="border border-gray-800 bg-gray-900/20 p-4 rounded-xl flex items-center gap-3">
+                        <i class="fa-solid fa-database text-emerald-400 text-lg"></i>
+                        <div>
+                            <p class="text-xs font-bold text-white">SQL Systems</p>
+                            <p class="text-[10px] text-gray-500 font-mono">Relational DB</p>
+                        </div>
+                    </div>
+                    <div class="border border-gray-800 bg-gray-900/20 p-4 rounded-xl flex items-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-green-400 text-lg"></i>
+                        <div>
+                            <p class="text-xs font-bold text-white">Cloud APIs</p>
+                            <p class="text-[10px] text-gray-500 font-mono">Data Webhooks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="scroll-target opacity-0 transform translate-y-12 transition-all duration-700 ease-out max-w-4xl mx-auto">
+            <div class="bg-gray-900/60 border border-gray-800 p-8 md:p-12 rounded-3xl shadow-2xl relative overflow-hidden grid grid-cols-1 md:grid-cols-12 gap-8">
+                
+                <div class="absolute -right-20 -top-20 w-60 h-60 bg-blue-600/10 rounded-full blur-3xl"></div>
+                
+                <div class="md:col-span-5 space-y-6 z-10 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <h3 class="text-2xl md:text-3xl font-black tracking-tight text-white">Let's Secure a Consultation</h3>
+                        <p class="text-gray-400 text-xs md:text-sm leading-relaxed">
+                            Drop a diagnostic message inside the pipeline terminal. I respond regularly regarding interface configurations, client dashboard designs, or tutoring positions.
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3 text-xs font-mono text-gray-400">
+                            <i class="fa-solid fa-envelope text-blue-500 w-4"></i> info@coredev.environment
+                        </div>
+                        <div class="flex items-center gap-3 text-xs font-mono text-gray-400">
+                            <i class="fa-solid fa-location-dot text-purple-500 w-4"></i> Remote Operating Terminal
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 pt-4">
+                        <a href="#" class="w-10 h-10 bg-gray-950 border border-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-blue-600 hover:border-blue-500 transition-all"><i class="fa-brands fa-github text-sm"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-950 border border-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-blue-600 hover:border-blue-500 transition-all"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-950 border border-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-green-600 hover:border-green-500 transition-all"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-7 z-10 bg-gray-950/60 p-6 rounded-2xl border border-gray-800">
+                    <form id="terminalForm" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="text-[10px] font-mono text-gray-400 uppercase tracking-wider">Client Identity</label>
+                                <input type="text" required placeholder="Name" class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 transition-all">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="text-[10px] font-mono text-gray-400 uppercase tracking-wider">Routing Email</label>
+                                <input type="email" required placeholder="name@domain.com" class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 transition-all">
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-[10px] font-mono text-gray-400 uppercase tracking-wider">Project Objective</label>
+                            <input type="text" placeholder="e.g., UI Architecture Contract" class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 transition-all">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-[10px] font-mono text-gray-400 uppercase tracking-wider">Message Core</label>
+                            <textarea required rows="4" placeholder="Describe operational criteria, timeline constraints, or system scope..." class="w-full bg-gray-900 border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-widest py-3 rounded-xl shadow-lg shadow-blue-500/10 active:scale-[0.99] transition-all">
+                            Dispatch Message <i class="fa-solid fa-paper-plane ml-1"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="border-t border-gray-900 bg-gray-950 py-8 text-center text-[10px] text-gray-600 tracking-widest font-mono">
+        &copy; 2026 CORE.DEV ENVIRONMENT. DEPLOYED ON GITHUB PAGES.
+    </footer>
+
     <script>
-        // Inline interaction script running locally
-        document.getElementById('actionBtn').addEventListener('click', function() {
-            alert('Awesome! Your interactive JavaScript engine is running seamlessly on your live GitHub domain.');
+        // --- SEAMLESS INFINITE SLIDER CAROUSEL ENGINE ---
+        const track = document.getElementById('slideTrack');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        
+        let slideIndex = 0;
+        const totalSlides = 4;
+        let slideInterval = setInterval(autoAdvance, 4000);
+
+        function updateSlider() {
+            track.style.transform = `translateX(-${slideIndex * 20}%)`;
+        }
+
+        function autoAdvance() {
+            slideIndex++;
+            track.classList.add('slide-transition');
+            updateSlider();
+
+            if (slideIndex === totalSlides) {
+                setTimeout(() => {
+                    track.classList.remove('slide-transition');
+                    slideIndex = 0;
+                    updateSlider();
+                }, 700);
+            }
+        }
+
+        nextBtn.addEventListener('click', () => {
+            clearInterval(slideInterval);
+            if (slideIndex >= totalSlides) return;
+            slideIndex++;
+            track.classList.add('slide-transition');
+            updateSlider();
+            if (slideIndex === totalSlides) {
+                setTimeout(() => {
+                    track.classList.remove('slide-transition');
+                    slideIndex = 0;
+                    updateSlider();
+                }, 700);
+            }
+            slideInterval = setInterval(autoAdvance, 4000);
         });
+
+        prevBtn.addEventListener('click', () => {
+            clearInterval(slideInterval);
+            if (slideIndex === 0) {
+                track.classList.remove('slide-transition');
+                slideIndex = totalSlides;
+                updateSlider();
+                setTimeout(() => {
+                    track.classList.add('slide-transition');
+                    slideIndex--;
+                    updateSlider();
+                }, 20);
+            } else {
+                slideIndex--;
+                track.classList.add('slide-transition');
+                updateSlider();
+            }
+            slideInterval = setInterval(autoAdvance, 4000);
+        });
+
+        // --- FILTER ENGINE FOR PROJECTS GRID ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Change Active Class styling rules
+                filterBtns.forEach(b => b.classList.remove('active', 'bg-blue-600', 'text-white', 'border-blue-500'));
+                filterBtns.forEach(b => b.classList.add('bg-gray-900', 'text-gray-400', 'border-gray-800'));
+                
+                btn.classList.remove('bg-gray-900', 'text-gray-400', 'border-gray-800');
+                btn.classList.add('active', 'bg-blue-600', 'text-white', 'border-blue-500');
+
+                const target = btn.getAttribute('data-target');
+
+                projectCards.forEach(card => {
+                    if (target === 'all' || card.getAttribute('data-cat') === target) {
+                        card.style.display = 'grid';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // --- ASYNCHRONOUS REACTION FOR TERMINAL FORM ---
+        document.getElementById('terminalForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('System Update: Message dispatched securely into dev environment log stream.');
+            e.target.reset();
+        });
+
+        // --- VIEWPORT SCROLL REVEAL OBSERVER ENGINE ---
+        const revealOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+        const viewObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('scroll-target')) {
+                        entry.target.classList.remove('opacity-0', 'translate-y-12');
+                    }
+                    if (entry.target.classList.contains('kinetic-jump-box')) {
+                        entry.target.classList.remove('opacity-0', 'translate-y-16', 'scale-90', '-rotate-3', 'rotate-3');
+                        entry.target.classList.add('scale-100', 'translate-y-0');
+                    }
+                    if (entry.target.classList.contains('fill-target')) {
+                        entry.target.style.width = entry.target.getAttribute('data-width');
+                    }
+                }
+            });
+        }, revealOptions);
+
+        document.querySelectorAll('.scroll-target, .kinetic-jump-box, .fill-target').forEach(el => viewObserver.observe(el));
     </script>
 </body>
 </html>
